@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Crawlers</title>
+  </head>
+  <body>
+    <div id="crawlers-container"></div>
+    <script type="module">
+      import crawlers from './crawlers.js'
+
+      const container = document.getElementById('crawlers-container')
+
+      crawlers.forEach((crawler) => {
+        const crawlerElement = document.createElement('div')
+        crawlerElement.style.marginBottom = '10px'
+
+        const nameElement = document.createElement('h3')
+        nameElement.textContent = crawler.name
+
+        const descriptionElement = document.createElement('p')
+        descriptionElement.textContent = crawler.description
+
+        const urlInput = document.createElement('input')
+        urlInput.type = 'text'
+        urlInput.placeholder = 'Enter URL to test'
+        urlInput.style.marginRight = '10px'
+        if (crawler.name === 'X Crawler') {
+          urlInput.value = 'https://x.com/earthcurated'
+        } else if (crawler.name === 'Instagram Crawler') {
+          urlInput.value = 'https://www.instagram.com/'
+        } else if (crawler.name === 'Midjourney Crawler') {
+          urlInput.value = 'https://www.midjourney.com/explore?tab=video_top'
+        }
+
+        const testButton = document.createElement('button')
+        testButton.textContent = 'Test'
+        testButton.onclick = () => {
+          const url = urlInput.value
+          let allPosts = []
+          let callback = (posts) => {
+            allPosts.push(posts)
+            console.log(posts, allPosts)
+          }
+          if (url) {
+            crawler.callback({ url, max: 10, callback: callback })
+          }
+        }
+
+        crawlerElement.appendChild(nameElement)
+        crawlerElement.appendChild(descriptionElement)
+        crawlerElement.appendChild(urlInput)
+        crawlerElement.appendChild(testButton)
+
+        container.appendChild(crawlerElement)
+      })
+    </script>
+  </body>
+</html>
